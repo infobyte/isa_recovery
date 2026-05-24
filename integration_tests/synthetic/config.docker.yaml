@@ -1,0 +1,23 @@
+# SYNTH16 config for Docker (paths match container layout)
+project:
+  name: synth16
+  assembly_path: /app/integration_tests/synthetic/synth16.asm
+  endianness: little
+
+model:
+  provider: anthropic
+  name: claude-haiku-4-5-20251001
+  temperature: 0.0
+
+supervisor:
+  max_iterations: 10
+  max_stall_iterations: 2
+  min_coverage_delta: 0.01
+
+knowledge:
+  confirmation_threshold: 0.80
+  min_samples_to_confirm: 5
+
+logging:
+  level: INFO
+  output_dir: /data/output

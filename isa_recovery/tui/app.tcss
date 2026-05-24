@@ -1,0 +1,190 @@
+/* ISA Recovery TUI stylesheet */
+
+Screen {
+    layout: vertical;
+}
+
+/* Dashboard panels */
+.panel {
+    width: 1fr;
+    height: auto;
+    min-height: 3;
+    border: solid $primary-lighten-2;
+    padding: 0 1;
+    margin: 0 1;
+}
+
+Horizontal {
+    height: auto;
+}
+
+#coverage_bar {
+    height: 1;
+    padding: 0 1;
+    background: $surface;
+}
+
+#agent_status {
+    height: auto;
+    min-height: 2;
+    padding: 0 1;
+    color: $text;
+}
+
+#recent_log {
+    height: 1fr;
+    min-height: 5;
+    border: solid $primary-lighten-3;
+    margin: 0 1;
+}
+
+#kb_tree {
+    height: 1fr;
+}
+
+#kb_detail {
+    height: 3;
+    padding: 0 1;
+    background: $surface;
+}
+
+#unk_table, #cov_table {
+    height: 1fr;
+}
+
+#db_summary, #unk_summary, #cov_chart {
+    height: auto;
+    padding: 0 1;
+}
+
+/* ISA DB / SLEIGH generation */
+#metrics_bar {
+    height: 1;
+    padding: 0 1;
+    background: $surface;
+}
+
+#sleigh_main {
+    height: 1fr;
+    min-height: 10;
+}
+
+#sleigh_chat {
+    width: 1fr;
+    height: 1fr;
+    min-height: 10;
+    border: solid $primary-lighten-3;
+    margin: 0 1;
+}
+
+#instruction_tree {
+    width: 1fr;
+    height: 1fr;
+    min-height: 10;
+    border: solid $primary-lighten-3;
+    margin: 0 1 0 0;
+}
+
+#instruction_tree:focus {
+    border: solid $accent;
+}
+
+#step_info {
+    height: auto;
+    padding: 0 1;
+}
+
+#cov_chart {
+    min-height: 12;
+}
+
+/* Agent conversations */
+#filter_status {
+    height: 1;
+    padding: 0 1;
+    background: $surface;
+    color: $text-muted;
+}
+
+#conversations_layout {
+    height: 1fr;
+}
+
+#agent_list {
+    width: 22;
+    border: solid $primary-lighten-2;
+    margin: 0 0 0 1;
+}
+
+#agent_list:focus {
+    border: solid $accent;
+}
+
+#agent_log {
+    width: 1fr;
+    border: solid $primary-lighten-3;
+    margin: 0 1;
+}
+
+#agent_log:focus {
+    border: solid $accent;
+}
+
+/* Chat / conversation */
+#conv_status {
+    height: auto;
+    padding: 0 1;
+    color: $text;
+}
+
+#chat {
+    height: 1fr;
+    min-height: 5;
+    border: solid $primary;
+    margin: 0 1;
+}
+
+#chat_input {
+    height: 3;
+    margin: 0 1;
+}
+
+/* Stats screen */
+.stats_label {
+    height: 1;
+    padding: 0 1;
+    background: $surface;
+}
+
+#agent_table, #cluster_table, #instruction_table {
+    height: 1fr;
+    margin: 0 1;
+}
+
+/* Quit confirmation modal */
+QuitConfirmScreen {
+    align: center middle;
+}
+
+#quit_dialog {
+    width: 40;
+    height: 7;
+    padding: 1 2;
+    border: thick $warning;
+    background: $surface;
+}
+
+#quit_question {
+    content-align: center middle;
+    width: 100%;
+    height: 1;
+    text-style: bold;
+}
+
+#quit_hints {
+    content-align: center middle;
+    width: 100%;
+    height: 1;
+    color: $text-muted;
+    margin-top: 1;
+}

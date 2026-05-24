@@ -1,0 +1,11 @@
+# Lightweight image — no Ghidra, no JDK. For quick testing.
+FROM python:3.11-slim-bookworm
+
+RUN mkdir -p /data/input /data/output /data/checkpoints
+
+WORKDIR /app
+
+COPY . .
+RUN pip install --no-cache-dir -e ".[agents,tui]"
+
+ENTRYPOINT ["isa-recovery"]

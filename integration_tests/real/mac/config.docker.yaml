@@ -1,0 +1,26 @@
+project:
+  name: macos-cp-x86_64
+  assembly_path: /app/integration_tests/real/mac/cp.asm
+
+model:
+  provider: anthropic
+  name: claude-sonnet-4-20250514
+  temperature: 0.0
+
+supervisor:
+  max_iterations: 30
+  max_stall_iterations: 3
+  min_coverage_delta: 0.005
+  human_review: false
+
+knowledge:
+  confirmation_threshold: 0.85
+  min_samples_to_confirm: 20
+
+error_handling:
+  agent_max_retries: 2
+  supervisor_max_alternatives_auto: 5
+
+logging:
+  level: DEBUG
+  output_dir: /data/output

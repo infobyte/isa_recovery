@@ -1,0 +1,35 @@
+# LEGv8 — Patterson & Hennessy educational ARM subset (32-bit)
+# Run: python -m main --config integration_tests/legv8/config.yaml --headless
+
+project:
+  name: legv8
+  assembly_path: ./legv8.asm
+  endianness: little
+
+model:
+  provider: anthropic
+  name: claude-sonnet-4-6
+  temperature: 0.0
+
+agent_models:
+  text_interpreter:
+    name: claude-haiku-4-5-20251001  # Fast pattern recognition (bench: same quality)
+  bit_interpreter:
+    name: claude-sonnet-4-6          # Bit encoding reasoning (bench: haiku fails)
+  knowledge_manager:
+    name: claude-haiku-4-5-20251001  # Fast semantic classification (bench: ~3x faster)
+  sleigh_generator:
+    name: claude-opus-4-6            # Complex SLEIGH syntax reasoning
+
+supervisor:
+  max_iterations: 80                 # ~40 clusters × 2 (room for corrections)
+  max_stall_iterations: 3
+  min_coverage_delta: 0.01
+
+knowledge:
+  confirmation_threshold: 0.85
+  min_samples_to_confirm: 20
+
+logging:
+  level: INFO
+  output_dir: /data/output  # Docker mount point (run.sh maps $INPUT/output here)

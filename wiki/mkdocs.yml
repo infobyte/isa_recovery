@@ -1,0 +1,74 @@
+site_name: ISA Recovery System
+site_description: AI multi-agent pipeline for reverse-engineering unknown ISAs from firmware binaries
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: amber
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Quickstart: getting-started/quickstart.md
+    - Configuration: getting-started/configuration.md
+    - Docker: getting-started/docker.md
+  - Architecture:
+    - Overview: architecture/overview.md
+    - Data Model: architecture/data-model.md
+    - Pipeline Graph: architecture/graph.md
+    - Event System: architecture/event-system.md
+  - Agents:
+    - Overview: agents/overview.md
+    - Bootstrap: agents/bootstrap.md
+    - Text Interpreter: agents/text-interpreter.md
+    - Bit Interpreter: agents/bit-interpreter.md
+    - Knowledge Manager: agents/knowledge-manager.md
+    - Supervisor: agents/supervisor.md
+    - SLEIGH Generator: agents/sleigh-generator.md
+  - ISA Tools:
+    - Binary Utilities: isatools/binary-utils.md
+    - Clustering: isatools/bootstrap.md
+    - Bit Analysis: isatools/bit-analysis.md
+    - Length Encoding: isatools/length-encoding.md
+    - Cluster Sub-Split: isatools/cluster-subsplit.md
+    - Knowledge Base: isatools/knowledge.md
+    - SLEIGH Generation: isatools/sleigh.md
+    - Immediate Recovery: isatools/imm-recovery.md
+    - Bank Partition: isatools/bank-partition.md
+  - TUI:
+    - User Guide: tui/guide.md
+    - Pipeline Bridge: tui/bridge.md
+  - Operations:
+    - Running the Pipeline: operations/running.md
+    - Logging: operations/logging.md
+    - Checkpoints: operations/checkpoints.md
+    - Error Handling: operations/error-handling.md
+  - Reference:
+    - Data Models: reference/models.md
+    - Exceptions: reference/exceptions.md
+    - SLEIGH Output: reference/sleigh-output.md
+  - Limitations:
+    - Data Dependency: limitations/data-dependency.md
+    - P-code Idiom Fidelity: limitations/pcode-idiom-fidelity.md
+  - Future Work: future-work.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true

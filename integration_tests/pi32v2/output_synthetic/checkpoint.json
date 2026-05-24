@@ -1,0 +1,268 @@
+{
+  "iteration": 0,
+  "coverage": 0.0,
+  "supervisor_decision": "continue",
+  "endianness": "little",
+  "knowledge": {
+    "trait:instruction_sizes": {
+      "id": "trait:instruction_sizes",
+      "category": "trait",
+      "status": "confirmed",
+      "confidence": 1.0,
+      "evidence": [
+        "bootstrap"
+      ],
+      "created_iteration": 0,
+      "last_updated": 0,
+      "trait_type": "instruction_sizes",
+      "value": {
+        "sizes": [
+          2,
+          4,
+          6
+        ],
+        "distribution": {
+          "6": 33501,
+          "4": 109997,
+          "2": 338749
+        },
+        "total_instructions": 116345,
+        "total_raw_instructions": 482247
+      }
+    },
+    "trait:endianness": {
+      "id": "trait:endianness",
+      "category": "trait",
+      "status": "confirmed",
+      "confidence": 1.0,
+      "evidence": [
+        "bootstrap"
+      ],
+      "created_iteration": 0,
+      "last_updated": 0,
+      "trait_type": "endianness",
+      "value": {
+        "endianness": "little"
+      }
+    },
+    "trait:length_encoding": {
+      "id": "trait:length_encoding",
+      "category": "trait",
+      "status": "confirmed",
+      "confidence": 1.0,
+      "evidence": [
+        "bootstrap"
+      ],
+      "created_iteration": 0,
+      "last_updated": 0,
+      "trait_type": "length_encoding",
+      "value": {
+        "word_size": 2,
+        "endianness": "little",
+        "observed_sizes": [
+          2,
+          4,
+          6
+        ],
+        "rules": [
+          {
+            "size": 6,
+            "constraints": [
+              {
+                "word_offset": 0,
+                "mask": 65296,
+                "value": 65280
+              }
+            ]
+          },
+          {
+            "size": 4,
+            "constraints": [
+              {
+                "word_offset": 0,
+                "mask": 57344,
+                "value": 57344
+              }
+            ]
+          },
+          {
+            "size": 2,
+            "constraints": []
+          }
+        ],
+        "n_examined": 465668
+      }
+    },
+    "trait:cluster_subsplit": {
+      "id": "trait:cluster_subsplit",
+      "category": "trait",
+      "status": "confirmed",
+      "confidence": 1.0,
+      "evidence": [
+        "bootstrap"
+      ],
+      "created_iteration": 0,
+      "last_updated": 0,
+      "trait_type": "cluster_subsplit",
+      "value": {
+        "config": {
+          "enabled": true,
+          "enable_approach1": true,
+          "enable_approach2": true,
+          "statistical_threshold": 0.8,
+          "contiguous_only": true,
+          "max_leaves": 4,
+          "enable_pre_split_dedup": true,
+          "enable_post_split_dedup": false
+        },
+        "free_rule_bits_per_size": {
+          "2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "4": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "6": []
+        },
+        "statistical_opcode_regions": {
+          "2": [
+            0,
+            1,
+            2
+          ],
+          "4": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "6": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            43,
+            44,
+            45,
+            46,
+            47
+          ]
+        },
+        "input_cluster_count": 546,
+        "output_cluster_count": 669,
+        "splits_by_approach1": 33,
+        "splits_by_approach2_only": 60,
+        "gated_by_max_leaves": 27,
+        "pre_split_dedup": [
+          {
+            "size": 2,
+            "mask": "100xxxxxxxxx0000",
+            "canonical_id": "c_2b_049",
+            "merged_ids": [
+              "c_2b_050"
+            ],
+            "total_members": 216
+          },
+          {
+            "size": 2,
+            "mask": "00000011xxxxxxxx",
+            "canonical_id": "c_2b_051",
+            "merged_ids": [
+              "c_2b_052"
+            ],
+            "total_members": 211
+          },
+          {
+            "size": 2,
+            "mask": "00000100x1xxxxxx",
+            "canonical_id": "c_2b_082",
+            "merged_ids": [
+              "c_2b_084"
+            ],
+            "total_members": 28
+          },
+          {
+            "size": 2,
+            "mask": "00000100xxxxxxxx",
+            "canonical_id": "c_2b_094",
+            "merged_ids": [
+              "c_2b_096"
+            ],
+            "total_members": 32
+          },
+          {
+            "size": 4,
+            "mask": "xxxxxxxxxxxxxxxx11101xxxx101xxxx",
+            "canonical_id": "c_4b_207",
+            "merged_ids": [
+              "c_4b_242"
+            ],
+            "total_members": 5676
+          }
+        ],
+        "post_split_dedup": []
+      }
+    },
+    "trait:cluster_summary": {
+      "id": "trait:cluster_summary",
+      "category": "trait",
+      "status": "confirmed",
+      "confidence": 1.0,
+      "evidence": [
+        "bootstrap"
+      ],
+      "created_iteration": 0,
+      "last_updated": 0,
+      "trait_type": "cluster_summary",
+      "value": {
+        "total_clusters": 669,
+        "size_distribution": {
+          "2": 110,
+          "4": 529,
+          "6": 30
+        }
+      }
+    }
+  },
+  "cluster_statuses": {
+    "c_2b_004": "pending",
+    "c_2b_008": "pending",
+    "c_2b_032": "pending",
+    "c_4b_012": "pending",
+    "c_4b_106": "pending",
+    "c_4b_361_b25v1_b26v0": "pending"
+  },
+  "_synthetic_subset": true,
+  "token_usage": {
+    "pipeline": {},
+    "cluster": {},
+    "sleigh": {},
+    "sleigh_history": [],
+    "agent_activity": {},
+    "cluster_activity": {}
+  }
+}

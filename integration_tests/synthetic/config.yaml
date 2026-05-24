@@ -1,0 +1,25 @@
+# SYNTH16 — synthetic 16-bit RISC ISA test case
+# Run: python main.py --config integration_tests/synthetic/config.yaml --headless
+
+project:
+  name: synth16
+  assembly_path: ./synth16.asm
+  endianness: little
+
+model:
+  provider: anthropic
+  name: claude-haiku-4-5-20251001
+  temperature: 0.0
+
+supervisor:
+  max_iterations: 10
+  max_stall_iterations: 2
+  min_coverage_delta: 0.01
+
+knowledge:
+  confirmation_threshold: 0.80
+  min_samples_to_confirm: 5
+
+logging:
+  level: DEBUG
+  output_dir: ./logs

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isa-recovery"
+version = "0.1.0"
+description = "AI multi-agent system for reverse-engineering unknown instruction set architectures"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+agents = [
+    "langgraph>=0.2",
+    "langchain-anthropic>=0.3",
+    "langchain-core>=0.3",
+]
+tui = [
+    "textual>=0.80",
+    "rich>=13.0",
+]
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-asyncio>=0.24",
+]
+all = [
+    "isa-recovery[agents,tui,dev]",
+]
+
+[project.scripts]
+isa-recovery = "main:cli"
+
+[tool.setuptools.packages.find]
+where = ["isa_recovery"]
+include = ["isatools*", "agents*", "tui*", "imm_recovery*"]
+
+[tool.setuptools]
+py-modules = ["main"]
+package-dir = {"" = "isa_recovery"}
+
+[tool.pytest.ini_options]
+testpaths = ["isa_recovery/tests", "isa_recovery/imm_recovery/tests"]
+pythonpath = ["isa_recovery"]
+asyncio_mode = "auto"

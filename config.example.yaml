@@ -1,0 +1,45 @@
+project:
+  name: "jieli-pi32v2"
+  assembly_path: "./firmware.asm"
+  endianness: "little"    # optional, omit for auto-discovery
+
+model:
+  provider: "anthropic"
+  name: "claude-sonnet-4-20250514"
+  temperature: 0.0
+
+# Per-agent model overrides (optional). Omitted agents use the global model.
+# agent_models:
+#   bit_interpreter:
+#     name: "claude-opus-4-20250514"
+#   supervisor:
+#     temperature: 0.2
+
+supervisor:
+  min_coverage_delta: 0.005
+  max_stall_iterations: 3
+  human_review: true
+  max_iterations: 100
+
+knowledge:
+  confirmation_threshold: 0.85
+  min_samples_to_confirm: 20
+
+sleigh_reference:
+  excluded_architectures: []      # empty = all specs available
+
+error_handling:
+  agent_max_retries: 2                  # per error, per agent
+  supervisor_max_alternatives: 3        # alternatives Supervisor tries (HITL enabled)
+  supervisor_max_alternatives_auto: 5   # alternatives Supervisor tries (HITL disabled)
+  critical_failure_always_pause: true   # always stop for critical failures
+  log_level: "DEBUG"                    # error log verbosity
+
+logging:
+  level: "DEBUG"
+  output_dir: "./logs"
+  trace_langsmith: true
+
+ghidra:
+  install_path: "/opt/ghidra"
+  headless: true
